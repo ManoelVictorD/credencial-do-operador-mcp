@@ -1,0 +1,48 @@
+/* styles.css - chaveiro verde-garrafa com latão e lacre vermelho. */
+@layer reset, base, componentes, utilidades;
+@layer componentes {
+:root { --fundo: #10231c; --painel: #173126; --cartao: #1e4032; --texto: #f2ead8; --suave: #c8bfa5;
+  --latao: #c9a227; --lacre: #c0392b; --verde: #7ee081; --linha: #35604c;
+  --fonte: Georgia, "Times New Roman", serif; --mono: "Consolas", monospace;
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --r1: .6rem; --r2: 1rem; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte); line-height: 1.6; }
+.skip-link { position: absolute; left: var(--s2); top: -4rem; background: var(--latao); color: var(--fundo); padding: var(--s1) var(--s2); border-radius: var(--r1); font-weight: 700; z-index: 10; }
+.skip-link:focus { top: var(--s2); }
+.topo { border-bottom: .4rem solid var(--latao); padding: var(--s4) var(--s2); }
+.topo-interno, main, .rodape { max-width: 62rem; margin: 0 auto; padding-left: var(--s2); padding-right: var(--s2); }
+.selo { letter-spacing: .12em; text-transform: uppercase; color: var(--latao); font-weight: 700; font-size: .82rem; }
+h1 { font-size: 2.4rem; margin: var(--s1) 0; overflow-wrap: anywhere; }
+.subtitulo { font-size: 1.15rem; color: var(--suave); max-width: 62ch; }
+.caso { border-left: .35rem solid var(--lacre); padding-left: var(--s2); color: var(--suave); }
+main { display: grid; gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s4); }
+.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--r2); padding: var(--s3); }
+.controles { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: end; }
+.controles label { display: grid; gap: .3rem; font-weight: 700; }
+select, button { font: inherit; min-height: 3rem; border-radius: var(--r1); }
+select { background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); padding: .6rem; }
+button { background: var(--latao); color: var(--fundo); border: 0; padding: .7rem 1.2rem; font-weight: 800; cursor: pointer; }
+#limpar { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
+.registro { list-style: none; padding: 0; display: grid; gap: var(--s1); font-family: var(--mono); font-size: .92rem; }
+.registro li { border-radius: var(--r1); padding: var(--s1) var(--s2); background: var(--cartao); overflow-wrap: anywhere; }
+.registro .permitido { border-left: .35rem solid var(--verde); }
+.registro .negado { border-left: .35rem solid var(--lacre); }
+.vazio, .resumo, .rodape { color: var(--suave); }
+pre { background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--r1); padding: var(--s2); overflow-x: auto; font-family: var(--mono); font-size: .88rem; }
+a { color: var(--latao); }
+:focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; }
+@media (max-width: 40rem) { h1 { font-size: 1.8rem; } .controles { display: grid; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .painel { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; } } @keyframes surgir { from { transform: translateY(.5rem); } to { transform: none; } } }
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText; border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-pressed="true"], [aria-current] { outline: 2px solid Highlight; outline-offset: 1px; }
+  .skip-link { background: Canvas; color: LinkText; border: 2px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
+}

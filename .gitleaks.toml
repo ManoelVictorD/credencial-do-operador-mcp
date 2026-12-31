@@ -1,0 +1,4 @@
+title = "credencial-do-operador-mcp"
+
+[extend]
+useDefault = true

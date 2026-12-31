@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>credencial-do-operador-mcp: sem credencial global de reserva</title>
+<meta name="description" content="Servidor MCP que recusa credencial global de reserva, exige token por usuário com escopo em HTTP, SSE e stdio, e prova que rota sem autenticação nunca executa ferramenta.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="credencial-do-operador-mcp: sem credencial global de reserva">
+<meta property="og:description" content="36 CVEs, a pior nota 10,0 por bypass SSE com credencial do operador. Aqui o fallback global é recusado na subida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/credencial-do-operador-mcp/">
+<link rel="canonical" href="https://manoelvictord.github.io/credencial-do-operador-mcp/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="a11y-elevacao.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Credencial do Operador MCP", "url": "https://manoelvictord.github.io/credencial-do-operador-mcp/", "description": "Servidor MCP sem credencial global de reserva, token por usuário com escopo em todo transporte.", "inLanguage": "pt-BR", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="topo-interno">
+  <p class="selo">Servidor MCP · Cybersecurity de credencial</p>
+  <h1>credencial-do-operador-mcp</h1>
+  <p class="subtitulo">Quando o fallback global está ligado, quem chega sem autenticação executa com a credencial do operador. Aqui esse caminho não existe: sem token de usuário com escopo, nenhuma ferramenta roda, em HTTP, SSE ou stdio.</p>
+  <p class="caso" id="caso-linha">Caso de referência: 36 CVEs do mcp-atlassian no NVD em 15/12/2026, a pior com nota 10,0 por bypass de autenticação SSE (Permit.io, 20/12/2026). Base válida até 31/01/2027.</p>
+</div></header>
+<main id="conteudo">
+  <section class="painel" aria-labelledby="titulo-simulador">
+    <div class="painel-cabeca"><h2 id="titulo-simulador">Chaveiro de tentativas</h2>
+    <p>Simule chamadas com e sem token e veja a porta responder. A simulação roda na página, com as mesmas regras do servidor.</p></div>
+    <div class="controles">
+      <label>Quem chama <select id="quem"><option value="anonimo">Sem token</option><option value="ana">Ana (leitura e execução)</option><option value="bia">Bia (leitura, auditoria e admin)</option><option value="expirado">Token expirado</option></select></label>
+      <label>Ferramenta <select id="ferramenta"><option value="quem_sou">quem_sou (leitura)</option><option value="executar_como_usuario">executar_como_usuario (execução)</option><option value="consultar_auditoria">consultar_auditoria (auditoria)</option><option value="verificar_configuracao">verificar_configuracao (admin)</option></select></label>
+      <button type="button" id="tentar">Tentar chamar</button>
+      <button type="button" id="limpar">Limpar registro</button>
+    </div>
+    <p id="vazio" class="vazio">Nenhuma tentativa ainda. Chame sem token para ver a recusa.</p>
+    <ul id="registro" class="registro" aria-live="polite"></ul>
+    <p id="resumo" class="resumo" role="status"></p>
+  </section>
+  <section class="painel"><h2>Como rodar</h2>
+    <pre>export CREDENCIAL_USUARIOS_JSON='[{"id":"ana","token":"troque-por-um-token-longo","escopos":["leitura","execucao"]}]'
+credencial-do-operador-mcp --transporte http --porta 8765</pre>
+    <p>Se <code>CREDENCIAL_GLOBAL</code> ou equivalente estiver definida, o servidor recusa subir. Código e testes no <a href="https://github.com/ManoelVictorD/credencial-do-operador-mcp">GitHub</a>.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Projeto aberto, MIT · Manoel Victor Duarte</p></footer>
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

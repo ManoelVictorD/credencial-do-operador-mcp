@@ -1,0 +1,23 @@
+{
+  "resumo": "36 CVEs do mcp-atlassian publicados no NVD em 15/12/2026; a pior, nota 10,0, era bypass de autenticacao SSE que executava ferramenta com a credencial do operador quando o fallback global estava ligado.",
+  "fonte": "Permit.io, 20/12/2026, sobre publicacoes do NVD de 15/12/2026",
+  "coletado_em": "2026-12-31",
+  "valido_ate": "2027-01-31",
+  "nao_publicado": {
+    "versoes_afetadas": null,
+    "versao_corrigida": null
+  },
+  "checklist": [
+    "Token por usuario em todo transporte, inclusive SSE e stdio remoto",
+    "Fallback global recusado na subida, nao apenas desligado",
+    "Escopo por ferramenta, menor privilegio",
+    "Auditoria de tentativa negada sem guardar token",
+    "Expiracao e revogacao por usuario"
+  ],
+  "recusas": [
+    "credencial global de reserva",
+    "rota sem autenticacao executando ferramenta",
+    "token em claro em log ou auditoria",
+    "escopo fora do conjunto fechado"
+  ]
+}
