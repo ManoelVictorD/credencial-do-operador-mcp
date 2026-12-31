@@ -1,11 +1,16 @@
 """Autenticacao por usuario, fallback recusado, escopo e expiracao."""
+
 import time
 
 import pytest
 
 from credencial_do_operador_mcp import auditoria, rate_limit, tools
 from credencial_do_operador_mcp.credenciais import (
-    ConfiguracaoRecusada, Registro, hash_token, recusar_fallback_global, registro_de_ambiente,
+    ConfiguracaoRecusada,
+    Registro,
+    hash_token,
+    recusar_fallback_global,
+    registro_de_ambiente,
 )
 
 TOKEN = "token-de-usuario-bem-longo-123"
@@ -51,7 +56,9 @@ def test_fallback_global_recusado():
 
 
 def test_registro_de_ambiente_e_erros():
-    r = registro_de_ambiente({"CREDENCIAL_USUARIOS_JSON": '[{"id":"ana","token":"' + TOKEN + '","escopos":["leitura"]}]'})
+    r = registro_de_ambiente(
+        {"CREDENCIAL_USUARIOS_JSON": '[{"id":"ana","token":"' + TOKEN + '","escopos":["leitura"]}]'}
+    )
     assert r.autenticar(f"Bearer {TOKEN}").id == "ana"
     assert registro_de_ambiente({}).usuarios() == []
     with pytest.raises(ConfiguracaoRecusada):
@@ -65,7 +72,8 @@ def test_registro_de_ambiente_e_erros():
 
 
 def test_anonimo_nunca_executa_e_escopo_manda():
-    auditoria.limpar(); rate_limit.limpar()
+    auditoria.limpar()
+    rate_limit.limpar()
     tools.configurar_registro(registro())
     ana = tools.registro().autenticar(f"Bearer {TOKEN}")
     assert '"ok": false' in tools.quem_sou(None)

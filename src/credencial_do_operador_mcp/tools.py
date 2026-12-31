@@ -1,4 +1,5 @@
 """Ferramentas: toda execucao exige usuario autenticado e escopo."""
+
 from __future__ import annotations
 
 import json
@@ -12,9 +13,13 @@ from .validation import ACOES, CHAVES_PUBLICAS
 
 _registro = Registro()
 ESCOPO_POR_FERRAMENTA = {
-    "quem_sou": "leitura", "listar_escopos": "leitura", "consultar_valor_publico": "leitura",
-    "explicar_caso": "leitura", "executar_como_usuario": "execucao",
-    "consultar_auditoria": "auditoria", "verificar_configuracao": "admin",
+    "quem_sou": "leitura",
+    "listar_escopos": "leitura",
+    "consultar_valor_publico": "leitura",
+    "explicar_caso": "leitura",
+    "executar_como_usuario": "execucao",
+    "consultar_auditoria": "auditoria",
+    "verificar_configuracao": "admin",
 }
 
 
@@ -89,10 +94,15 @@ def executar_como_usuario(usuario: Usuario | None, acao: str, alvo: str = "") ->
     assert usuario is not None
     if acao not in ACOES:
         return _erro("executar_como_usuario", "acao fora do conjunto fechado")
-    return _resposta("executar_como_usuario", {
-        "executado_como": usuario.id, "acao": acao, "alvo": texto_seguro(alvo),
-        "credencial_do_operador_usada": False,
-    })
+    return _resposta(
+        "executar_como_usuario",
+        {
+            "executado_como": usuario.id,
+            "acao": acao,
+            "alvo": texto_seguro(alvo),
+            "credencial_do_operador_usada": False,
+        },
+    )
 
 
 def consultar_auditoria(usuario: Usuario | None, limite: int = 20) -> str:
@@ -104,7 +114,11 @@ def consultar_auditoria(usuario: Usuario | None, limite: int = 20) -> str:
 def verificar_configuracao(usuario: Usuario | None) -> str:
     if (erro := autorizar("verificar_configuracao", usuario)) is not None:
         return erro
-    return _resposta("verificar_configuracao", {
-        "fallback_global": "recusado na subida", "usuarios_registrados": _registro.usuarios(),
-        "anonimo_executa_ferramenta": False,
-    })
+    return _resposta(
+        "verificar_configuracao",
+        {
+            "fallback_global": "recusado na subida",
+            "usuarios_registrados": _registro.usuarios(),
+            "anonimo_executa_ferramenta": False,
+        },
+    )

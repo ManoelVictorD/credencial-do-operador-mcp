@@ -1,4 +1,5 @@
 """Auditoria de tentativas: quem, ferramenta, resultado. Nunca o token."""
+
 from __future__ import annotations
 
 import hashlib
@@ -13,11 +14,16 @@ _lock = threading.Lock()
 
 def registrar(*, permitido: bool, ferramenta: str, motivo: str, usuario: str | None = None) -> None:
     with _lock:
-        _eventos.append({
-            "quando": int(time.time()), "permitido": permitido, "ferramenta": ferramenta,
-            "motivo": motivo, "usuario": usuario,
-            "usuario_hash": hashlib.sha256((usuario or "anonimo").encode()).hexdigest()[:12],
-        })
+        _eventos.append(
+            {
+                "quando": int(time.time()),
+                "permitido": permitido,
+                "ferramenta": ferramenta,
+                "motivo": motivo,
+                "usuario": usuario,
+                "usuario_hash": hashlib.sha256((usuario or "anonimo").encode()).hexdigest()[:12],
+            }
+        )
 
 
 def listar(limite: int = 20) -> list[dict[str, Any]]:

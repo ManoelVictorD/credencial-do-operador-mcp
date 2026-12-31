@@ -7,6 +7,7 @@ global estava ligado (Permit.io, 20/12/2026). Aqui nao existe
 fallback global: sem token de usuario valido, nenhuma ferramenta
 executa, em nenhum transporte.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -80,8 +81,10 @@ class Registro:
 
     def usuarios(self) -> list[dict[str, object]]:
         with self._lock:
-            return [{"id": u.id, "escopos": sorted(u.escopos), "expira": u.expira_em is not None}
-                    for u in sorted(self._por_hash.values(), key=lambda x: x.id)]
+            return [
+                {"id": u.id, "escopos": sorted(u.escopos), "expira": u.expira_em is not None}
+                for u in sorted(self._por_hash.values(), key=lambda x: x.id)
+            ]
 
 
 def recusar_fallback_global(ambiente: dict[str, str]) -> None:
@@ -111,8 +114,9 @@ def registro_de_ambiente(ambiente: dict[str, str]) -> Registro:
     for item in lista:
         if not isinstance(item, dict):
             raise ConfiguracaoRecusada("cada usuario precisa ser objeto")
-        registro.registrar(str(item.get("id", "")), str(item.get("token", "")),
-                           set(item.get("escopos") or []), item.get("expira_em"))
+        registro.registrar(
+            str(item.get("id", "")), str(item.get("token", "")), set(item.get("escopos") or []), item.get("expira_em")
+        )
     return registro
 
 

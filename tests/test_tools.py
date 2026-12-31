@@ -1,4 +1,5 @@
 """Ferramentas e caso versionado."""
+
 import json
 
 from credencial_do_operador_mcp import tools
@@ -14,7 +15,8 @@ def test_caso_com_fonte_e_nao_publicado():
 
 
 def test_admin_verifica_configuracao():
-    r = Registro(); r.registrar("bia", "token-admin-longo-123456", {"leitura", "admin", "auditoria"})
+    r = Registro()
+    r.registrar("bia", "token-admin-longo-123456", {"leitura", "admin", "auditoria"})
     tools.configurar_registro(r)
     bia = r.autenticar("Bearer token-admin-longo-123456")
     corpo = json.loads(tools.verificar_configuracao(bia))

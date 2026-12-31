@@ -1,4 +1,5 @@
 """Limite simples por ferramenta e usuario, janela de um minuto."""
+
 from __future__ import annotations
 
 import threading

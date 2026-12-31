@@ -24,8 +24,13 @@ async def test_e2e_stdio_ferramentas():
             await sessao.initialize()
             nomes = {f.name for f in (await sessao.list_tools()).tools}
             assert nomes == {
-                "quem_sou", "listar_escopos", "consultar_valor_publico", "explicar_caso",
-                "executar_como_usuario", "consultar_auditoria", "verificar_configuracao",
+                "quem_sou",
+                "listar_escopos",
+                "consultar_valor_publico",
+                "explicar_caso",
+                "executar_como_usuario",
+                "consultar_auditoria",
+                "verificar_configuracao",
             }
             # Sem token de usuario no ambiente, nem stdio executa ferramenta.
             resultado = await sessao.call_tool("executar_como_usuario", {"acao": "consultar"})

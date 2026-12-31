@@ -1,4 +1,5 @@
 """Servidor MCP: HTTP autenticado e stdio local com usuario do ambiente."""
+
 from __future__ import annotations
 
 import os

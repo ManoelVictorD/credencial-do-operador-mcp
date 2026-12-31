@@ -1,4 +1,5 @@
 """Saneamento de texto que volta para o cliente."""
+
 from __future__ import annotations
 
 import re

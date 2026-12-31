@@ -4,6 +4,7 @@ POST /mcp e GET /mcp (SSE) exigem Bearer de usuario registrado.
 Sem token, token expirado ou escopo insuficiente: 401/403 e nenhuma
 ferramenta executa. Nao existe credencial global de reserva.
 """
+
 from __future__ import annotations
 
 import ipaddress
@@ -34,16 +35,26 @@ class ServidorHTTP(ThreadingHTTPServer):
     allow_reuse_address = True
     request_queue_size = 256
 
-    def __init__(self, endereco: tuple[str, int], registro: Registro,
-                 origens: frozenset[str] = frozenset(), hosts: frozenset[str] = frozenset()) -> None:
+    def __init__(
+        self,
+        endereco: tuple[str, int],
+        registro: Registro,
+        origens: frozenset[str] = frozenset(),
+        hosts: frozenset[str] = frozenset(),
+    ) -> None:
         self.registro = registro
         self.origens = origens
         self.hosts = hosts
         super().__init__(endereco, _Manipulador)
 
 
-def criar_servidor(host: str = "127.0.0.1", porta: int = 8765, registro: Registro | None = None,
-                   origens: frozenset[str] = frozenset(), hosts: frozenset[str] = frozenset()) -> ServidorHTTP:
+def criar_servidor(
+    host: str = "127.0.0.1",
+    porta: int = 8765,
+    registro: Registro | None = None,
+    origens: frozenset[str] = frozenset(),
+    hosts: frozenset[str] = frozenset(),
+) -> ServidorHTTP:
     reg = registro if registro is not None else t.registro()
     return ServidorHTTP((host, porta), reg, origens=origens, hosts=hosts)
 
@@ -135,14 +146,18 @@ class _Manipulador(BaseHTTPRequestHandler):
         id_rpc = pedido.get("id")
         params = pedido.get("params") or {}
         if metodo == "initialize":
-            resultado: dict[str, Any] = {"protocolVersion": PROTOCOLO,
+            resultado: dict[str, Any] = {
+                "protocolVersion": PROTOCOLO,
                 "serverInfo": {"name": "credencial-do-operador-mcp", "version": "1.0.0"},
-                "capabilities": {"tools": {}}, "usuario": usuario.id}
+                "capabilities": {"tools": {}},
+                "usuario": usuario.id,
+            }
         elif metodo == "ping":
             resultado = {}
         elif metodo == "tools/list":
-            resultado = {"tools": [{"name": n, "description": d, "inputSchema": {"type": "object"}}
-                                   for n, d in FERRAMENTAS]}
+            resultado = {
+                "tools": [{"name": n, "description": d, "inputSchema": {"type": "object"}} for n, d in FERRAMENTAS]
+            }
         elif metodo == "tools/call":
             nome = params.get("name")
             args = params.get("arguments") or {}

@@ -1,4 +1,5 @@
 """Caso de referencia versionado, com fonte, data e validade."""
+
 from __future__ import annotations
 
 import json
