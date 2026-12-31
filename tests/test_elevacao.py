@@ -42,7 +42,7 @@ def test_sem_residuo_do_modelo():
 
 def test_identidade_propria_com_tokens():
     css = _texto("docs/styles.css")
-    for token in ["#211511", "#f4e8d3", "#c7512c", "#5f7231", "--noite", "--papel", "--brasa", "--oliva"]:
+    for token in ["#10231c", "#f2ead8", "#c9a227", "#c0392b", "--fundo", "--texto", "--latao", "--lacre"]:
         assert token in css
     for paleta in ["#0a1628", "#00d4b8", "#ffb020"]:
         assert paleta not in css.lower()

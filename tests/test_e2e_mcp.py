@@ -42,3 +42,12 @@ async def _fluxo_stdio():
             assert json.loads(resultado.content[0].text)["ok"] is False
             resultado = await sessao.call_tool("quem_sou", {})
             assert json.loads(resultado.content[0].text)["ok"] is False
+            for nome, args in [
+                ("listar_escopos", {}),
+                ("consultar_valor_publico", {"chave": "escopos"}),
+                ("explicar_caso", {}),
+                ("consultar_auditoria", {}),
+                ("verificar_configuracao", {}),
+            ]:
+                resultado = await sessao.call_tool(nome, args)
+                assert json.loads(resultado.content[0].text)["ok"] is False, nome

@@ -23,7 +23,7 @@ CONTRATO_DADOS = {
     "data/caso.json": {
         "bytes_min": 1500,
         "tipo": "objeto",
-        "chaves": ["cve", "fonte", "gerado_em", "invariante", "validade_ate", "valores_publicos", "versao"],
+        "chaves": ["checklist", "cve", "fonte", "gerado_em", "invariante", "nao_publicado", "recusas", "resumo", "validade_ate", "valido_ate", "valores_publicos", "versao"],
     },
     "data/caso.meta.json": {
         "bytes_min": 70,
@@ -33,12 +33,12 @@ CONTRATO_DADOS = {
     "docs/data/caso.json": {
         "bytes_min": 1500,
         "tipo": "objeto",
-        "chaves": ["cve", "fonte", "gerado_em", "invariante", "validade_ate", "valores_publicos", "versao"],
+        "chaves": ["checklist", "cve", "fonte", "gerado_em", "invariante", "nao_publicado", "recusas", "resumo", "validade_ate", "valido_ate", "valores_publicos", "versao"],
     },
     "src/credencial_do_operador_mcp/data/caso.json": {
         "bytes_min": 1500,
         "tipo": "objeto",
-        "chaves": ["cve", "fonte", "gerado_em", "invariante", "validade_ate", "valores_publicos", "versao"],
+        "chaves": ["checklist", "cve", "fonte", "gerado_em", "invariante", "nao_publicado", "recusas", "resumo", "validade_ate", "valido_ate", "valores_publicos", "versao"],
     },
 }
 CLASSES = ["piso-falha-rede", "piso-contrato-dados"]
