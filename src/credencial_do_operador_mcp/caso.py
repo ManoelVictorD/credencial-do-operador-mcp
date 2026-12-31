@@ -1,9 +1,12 @@
-"""Caso de referencia versionado, com fonte, data e validade."""
+"""Caso de referencia versionado, com fonte, data e validade.
+
+Projeto exige Python >=3.12; importlib.resources e nativo.
+"""
 
 from __future__ import annotations
 
 import json
-from importlib import resources  # nosemgrep: python.lang.compatibility.python37.python37-compatibility-importlib2 -- projeto exige Python >=3.12
+from importlib import resources  # nosemgrep
 from typing import Any
 
 
