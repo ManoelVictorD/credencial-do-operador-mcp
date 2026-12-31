@@ -1,5 +1,6 @@
 """E2E MCP real por stdio: listar ferramentas e chamar cada uma."""
 
+import asyncio
 import json
 import os
 import sys
@@ -12,6 +13,10 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 async def test_e2e_stdio_ferramentas():
+    await asyncio.wait_for(_fluxo_stdio(), timeout=60)
+
+
+async def _fluxo_stdio():
     ambiente = dict(os.environ)
     ambiente["PYTHONPATH"] = str(RAIZ / "src")
     parametros = StdioServerParameters(

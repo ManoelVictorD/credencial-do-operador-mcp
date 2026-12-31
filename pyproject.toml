@@ -48,6 +48,7 @@ credencial_do_operador_mcp = ["data/*.json"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+faulthandler_timeout = 180
 testpaths = ["tests"]
 
 [tool.ruff]
