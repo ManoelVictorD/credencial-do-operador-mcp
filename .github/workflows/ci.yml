@@ -52,7 +52,16 @@ jobs:
       - name: Bandit (SAST Python)
         run: bandit -r src -ll
       - name: Testes com coverage (inclui E2E MCP real)
-        run: pytest -q --cov=credencial_do_operador_mcp --cov-report=term-missing
+        run: |
+          set -o pipefail
+          timeout 300 pytest -v --durations=10 --cov=credencial_do_operador_mcp --cov-report=term-missing 2>&1 | tee pytest.log
+      - name: Log dos testes (diagnostico de travamento)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pytest-log
+          path: pytest.log
+          if-no-files-found: ignore
       - name: Verificar dados e frescor
         run: |
           python scripts/check_data.py
