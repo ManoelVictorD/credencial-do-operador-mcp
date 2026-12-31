@@ -9,6 +9,6 @@ def test_porta_invalida(capsys):
 
 
 def test_fora_de_loopback_sem_token(capsys, monkeypatch):
-    monkeypatch.delenv("SESSAO_COM_PRAZO_TOKEN", raising=False)
+    monkeypatch.delenv("CREDENCIAL_USUARIOS_JSON", raising=False)
     assert main(["--host", "0.0.0.0", "--porta", "8765"]) == 2  # noqa: S104 - recusado antes de escutar
     assert "token" in capsys.readouterr().err

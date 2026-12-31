@@ -3,9 +3,20 @@
 from __future__ import annotations
 
 import argparse
+import ipaddress
+import os
 import sys
 
 from .server import run_http, run_stdio
+
+
+def _eh_loopback(host: str) -> bool:
+    if host in ("localhost", ""):
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -20,6 +31,14 @@ def main(argv: list[str] | None = None) -> int:
     if not 1 <= argumentos.porta <= 65_535:
         print("erro de configuração: porta fora de 1 a 65535", file=sys.stderr)
         return 2
+    if argumentos.transporte == "http" and not _eh_loopback(argumentos.host):
+        if not os.environ.get("CREDENCIAL_USUARIOS_JSON", "").strip():
+            print(
+                "erro de configuração: host fora de loopback exige token de usuário "
+                "em CREDENCIAL_USUARIOS_JSON; sem token o servidor não sobe",
+                file=sys.stderr,
+            )
+            return 2
     try:
         if argumentos.transporte == "stdio":
             run_stdio()
