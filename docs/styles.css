@@ -15,12 +15,14 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font-family: va
 h1 { font-size: 2.4rem; margin: var(--s1) 0; overflow-wrap: anywhere; }
 .subtitulo { font-size: 1.15rem; color: var(--suave); max-width: 62ch; }
 .caso { border-left: .35rem solid var(--lacre); padding-left: var(--s2); color: var(--suave); }
-main { display: grid; gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s4); }
-.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--r2); padding: var(--s3); }
+/* minmax(0,1fr): a coluna implicita auto crescia ate o min-content do
+   <pre> (linha longa sem quebra) e o painel ficava com ~1092px fixos. */
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-top: var(--s3); padding-bottom: var(--s4); }
+.painel { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--r2); padding: var(--s3); min-width: 0; }
 .controles { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: end; }
-.controles label { display: grid; gap: .3rem; font-weight: 700; }
+.controles label { display: grid; gap: .3rem; font-weight: 700; flex: 1 1 12rem; min-width: 0; }
 select, button { font: inherit; min-height: 3rem; border-radius: var(--r1); }
-select { background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); padding: .6rem; }
+select { background: var(--fundo); color: var(--texto); border: 1px solid var(--linha); padding: .6rem; width: 100%; min-width: 0; max-width: 100%; }
 button { background: var(--latao); color: var(--fundo); border: 0; padding: .7rem 1.2rem; font-weight: 800; cursor: pointer; }
 #limpar { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
 .registro { list-style: none; padding: 0; display: grid; gap: var(--s1); font-family: var(--mono); font-size: .92rem; }
@@ -36,7 +38,7 @@ button { background: var(--latao); color: var(--fundo); border: 0; padding: .7re
 .erro { border-left: var(--s1) solid var(--lacre); background: var(--cartao); border-radius: var(--r1); padding: var(--s1) var(--s2); }
 @keyframes carregando-pulso { from { opacity: .45; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .carregando-barra { animation: none; } }
-pre { background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--r1); padding: var(--s2); overflow-x: auto; font-family: var(--mono); font-size: .88rem; }
+pre { background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--r1); padding: var(--s2); overflow-x: auto; max-width: 100%; min-width: 0; font-family: var(--mono); font-size: .88rem; }
 a { color: var(--latao); }
 :focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; }
 @media (max-width: 40rem) { h1 { font-size: 1.8rem; } .controles { display: grid; } }
