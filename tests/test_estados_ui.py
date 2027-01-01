@@ -33,3 +33,22 @@ def test_foco_e_movimento_reduzido():
 def test_idioma_e_titulo():
     assert 'lang="pt-BR"' in HTML
     assert "sem credencial global de reserva" in HTML
+
+
+def test_estado_carregando_com_esqueleto_e_aria_busy():
+    assert 'id="carregando"' in HTML
+    assert 'aria-busy="true"' in HTML
+    assert "carregando-esqueleto" in HTML
+    assert "Chamando a ferramenta e conferindo o escopo do token" in HTML
+    assert "carregando.hidden = false" in JS
+    assert 'setAttribute("aria-busy", "true")' in JS
+    assert "botao.disabled = true" in JS
+    assert ".carregando-barra" in CSS
+    assert "prefers-reduced-motion" in CSS
+
+
+def test_estado_erro_com_recuperacao_e_vazio_com_proxima_acao():
+    assert 'id="erro"' in HTML and 'role="alert"' in HTML
+    assert "Nada executou: confira quem chama e a ferramenta, e tente de novo" in JS
+    assert "erro.hidden = false" in JS
+    assert "escolha Ana e uma ferramenta" in HTML

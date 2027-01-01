@@ -34,7 +34,12 @@
       <button type="button" id="tentar">Tentar chamar</button>
       <button type="button" id="limpar">Limpar registro</button>
     </div>
-    <p id="vazio" class="vazio">Nenhuma tentativa ainda. Chame sem token para ver a recusa.</p>
+    <div id="carregando" class="carregando" role="status" aria-busy="true" hidden>
+      <span class="carregando-esqueleto" aria-hidden="true"><span class="carregando-barra"></span><span class="carregando-barra carregando-barra-curta"></span></span>
+      <span>Chamando a ferramenta e conferindo o escopo do token...</span>
+    </div>
+    <p id="erro" class="erro" role="alert" hidden></p>
+    <p id="vazio" class="vazio">Nenhuma tentativa ainda. Chame sem token para ver a recusa, ou escolha Ana e uma ferramenta para ver a chamada permitida.</p>
     <ul id="registro" class="registro" aria-live="polite"></ul>
     <p id="resumo" class="resumo" role="status"></p>
   </section>

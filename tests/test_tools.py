@@ -24,3 +24,13 @@ def test_admin_verifica_configuracao():
     assert corpo["usuarios_registrados"][0]["id"] == "bia"
     assert "token-admin" not in tools.verificar_configuracao(bia)
     assert json.loads(tools.consultar_auditoria(bia))["ok"] is True
+
+
+def test_caso_lido_do_pacote_sem_importlib_resources():
+    from pathlib import Path
+
+    raiz = Path(__file__).resolve().parents[1]
+    fonte = (raiz / "src/credencial_do_operador_mcp/caso.py").read_text(encoding="utf-8")
+    assert "importlib" not in fonte
+    assert "nosemgrep" not in fonte
+    assert carregar_caso()["valido_ate"] >= "2026-12-31"

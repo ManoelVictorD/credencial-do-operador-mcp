@@ -25,16 +25,40 @@
       ? tentativas.length + " tentativa(s), " + negadas + " negada(s). Anônimo executou ferramenta: nunca."
       : "";
   }
+  function decidir(quem, ferramenta) {
+    var usuario = usuarios[quem];
+    var escopo = escopoPorFerramenta[ferramenta];
+    if (!escopo) throw new Error("ferramenta desconhecida: " + ferramenta);
+    if (!usuario) return { permitido: false, motivo: quem === "expirado" ? "token expirado, 401" : "sem autenticação, 401, sem fallback global" };
+    if (usuario.escopos.indexOf(escopo) < 0) return { permitido: false, motivo: "escopo insuficiente, exige " + escopo };
+    return { permitido: true, motivo: "executou como " + usuario.id + ", nunca como operador" };
+  }
   elemento("tentar").addEventListener("click", function () {
     var quem = elemento("quem").value;
     var ferramenta = elemento("ferramenta").value;
-    var usuario = usuarios[quem];
-    var permitido = false; var motivo = "";
-    if (!usuario) { motivo = quem === "expirado" ? "token expirado, 401" : "sem autenticação, 401, sem fallback global"; }
-    else if (usuario.escopos.indexOf(escopoPorFerramenta[ferramenta]) < 0) { motivo = "escopo insuficiente, exige " + escopoPorFerramenta[ferramenta]; }
-    else { permitido = true; motivo = "executou como " + usuario.id + ", nunca como operador"; }
-    tentativas.unshift({ quem: quem, ferramenta: ferramenta, permitido: permitido, motivo: motivo });
-    renderizar();
+    var botao = elemento("tentar");
+    var carregando = elemento("carregando");
+    var erro = elemento("erro");
+    erro.hidden = true;
+    carregando.hidden = false;
+    elemento("registro").setAttribute("aria-busy", "true");
+    botao.disabled = true;
+    // A chamada simulada espera como uma chamada MCP de verdade, para o
+    // estado carregando ser o da espera, nao um enfeite instantaneo.
+    window.setTimeout(function () {
+      try {
+        var decisao = decidir(quem, ferramenta);
+        tentativas.unshift({ quem: quem, ferramenta: ferramenta, permitido: decisao.permitido, motivo: decisao.motivo });
+        renderizar();
+      } catch (falha) {
+        erro.textContent = "A chamada falhou antes da decisão (" + falha.message + "). Nada executou: confira quem chama e a ferramenta, e tente de novo.";
+        erro.hidden = false;
+      } finally {
+        carregando.hidden = true;
+        elemento("registro").removeAttribute("aria-busy");
+        botao.disabled = false;
+      }
+    }, 350);
   });
   elemento("limpar").addEventListener("click", function () { tentativas = []; renderizar(); });
   renderizar();

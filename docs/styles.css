@@ -28,6 +28,14 @@ button { background: var(--latao); color: var(--fundo); border: 0; padding: .7re
 .registro .permitido { border-left: .35rem solid var(--verde); }
 .registro .negado { border-left: .35rem solid var(--lacre); }
 .vazio, .resumo, .rodape { color: var(--suave); }
+.carregando { display: flex; align-items: center; gap: var(--s2); border: 1px dashed var(--latao); border-radius: var(--r1); padding: var(--s1) var(--s2); margin-top: var(--s2); min-height: var(--s4); color: var(--suave); }
+.carregando[hidden] { display: none; }
+.carregando-esqueleto { display: grid; gap: .3rem; flex: 0 0 7rem; }
+.carregando-barra { display: block; height: .7rem; background: var(--linha); border-radius: var(--r1); animation: carregando-pulso 1.2s ease-in-out infinite alternate; }
+.carregando-barra-curta { width: 62%; }
+.erro { border-left: .35rem solid var(--lacre); background: var(--cartao); border-radius: var(--r1); padding: var(--s1) var(--s2); }
+@keyframes carregando-pulso { from { opacity: .45; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .carregando-barra { animation: none; } }
 pre { background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--r1); padding: var(--s2); overflow-x: auto; font-family: var(--mono); font-size: .88rem; }
 a { color: var(--latao); }
 :focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; }

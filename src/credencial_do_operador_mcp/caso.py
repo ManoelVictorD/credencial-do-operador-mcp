@@ -1,17 +1,24 @@
 """Caso de referencia versionado, com fonte, data e validade.
 
-Projeto exige Python >=3.12; importlib.resources e nativo.
+O arquivo do caso mora dentro do pacote, em ``data/caso.json``, e e
+lido pelo caminho do proprio modulo. O projeto exige Python >=3.12
+(``requires-python`` no ``pyproject.toml``) e a instalacao e por
+arquivos reais do setuptools, entao o caminho do modulo resolve o
+dado sem depender de recurso de pacote nem de compatibilidade com
+Python antigo.
 """
 
 from __future__ import annotations
 
 import json
-from importlib import resources  # nosemgrep
+from pathlib import Path
 from typing import Any
+
+_ARQUIVO_CASO = Path(__file__).resolve().parent / "data" / "caso.json"
 
 
 def carregar_caso() -> dict[str, Any]:
-    texto = resources.files(__package__).joinpath("data/caso.json").read_text(encoding="utf-8")
+    texto = _ARQUIVO_CASO.read_text(encoding="utf-8")
     dados: dict[str, Any] = json.loads(texto)
     return dados
 
